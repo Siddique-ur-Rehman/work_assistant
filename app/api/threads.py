@@ -1,18 +1,15 @@
 
-from fastapi import APIRouter, BackgroundTasks, Header, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Request,Depends
 from langgraph.errors import GraphRecursionError
 from app.memory import memory
 from app.api.schemas import ChatIn, RenameIn
 from app.rag.llm import ask_llm
 from app.sessions import store
 
+
+from app.auth.deps import current_user_id
+
 router = APIRouter(prefix="/api/v1")
-
-
-def require_user(x_user_id):
-    if not x_user_id:
-        raise HTTPException(status_code=400, detail="Missing X-User-Id header")
-    return x_user_id
 
 
 def require_thread(thread_id, user_id):
@@ -24,28 +21,28 @@ def require_thread(thread_id, user_id):
 
 
 @router.post("/threads")
-def create_thread(x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def create_thread(user_id: str = Depends(current_user_id)):
+    
     return {"thread_id": store.create_thread(user_id)}
 
 
 @router.get("/threads")
-def list_threads(x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def list_threads(user_id: str = Depends(current_user_id)):
+    
     return store.list_threads(user_id)
 
 
 @router.patch("/threads/{thread_id}")
-def rename_thread(thread_id: str, body: RenameIn, x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def rename_thread(thread_id: str, body: RenameIn, user_id: str = Depends(current_user_id)):
+    
     require_thread(thread_id, user_id)
     store.rename_thread(thread_id, user_id, body.title)
     return {"thread_id": thread_id, "title": body.title}
 
 
 @router.delete("/threads/{thread_id}")
-def delete_thread(thread_id: str, request: Request, x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def delete_thread(thread_id: str, request: Request, user_id: str = Depends(current_user_id)):
+    
     require_thread(thread_id, user_id)
     request.app.state.checkpointer.delete_thread(thread_id)   # removes the messages
     store.delete_thread_row(thread_id, user_id)               # removes the list entry
@@ -53,8 +50,8 @@ def delete_thread(thread_id: str, request: Request, x_user_id: str = Header(None
 
 
 @router.get("/threads/{thread_id}/messages")
-def get_messages(thread_id: str, request: Request, x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def get_messages(thread_id: str, request: Request, user_id: str = Depends(current_user_id)):
+    
     require_thread(thread_id, user_id)
     config = {"configurable": {"thread_id": thread_id}}
     state = request.app.state.graph.get_state(config)
@@ -68,9 +65,9 @@ def chat(
     body: ChatIn,
     request: Request,
     background: BackgroundTasks,
-    x_user_id: str = Header(None),
+    user_id: str = Depends(current_user_id),
 ):
-    user_id = require_user(x_user_id)
+    
     thread = require_thread(thread_id, user_id)
 
     
@@ -109,20 +106,21 @@ def chat(
     return {"answer": result["answer"], "sources": sources}
 
 @router.get("/memories")
-def list_memories(request: Request, x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def list_memories(request: Request, user_id: str = Depends(current_user_id)):
+    
     return memory.load_memories(request.app.state.store, user_id)
 
 
 @router.delete("/memories/{key}")
-def delete_memory(key: str, request: Request, x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def delete_memory(key: str, request: Request, user_id: str = Depends(current_user_id)):
+    
     memory.delete_memory(request.app.state.store, user_id, key)
     return {"deleted": key}
 
 
 @router.delete("/memories")
-def delete_all_memories(request: Request, x_user_id: str = Header(None)):
-    user_id = require_user(x_user_id)
+def delete_all_memories(request: Request, user_id: str = Depends(current_user_id)):
+    
     memory.delete_all_memories(request.app.state.store, user_id)
     return {"deleted": "all"}
+

@@ -29,6 +29,11 @@ class Settings:
         self.fallback_model = get_value("FALLBACK_MODEL")
         self.embedding_model = get_value("EMBEDDING_MODEL")
         self.embedding_dimension = int(get_value("EMBEDDING_DIMENSION"))
+        self.env = os.getenv("ENV", "dev")
+        self.jwt_secret = get_value("JWT_SECRET")
+        if len(self.jwt_secret) < 32:
+            raise ValueError("JWT_SECRET must be at least 32 characters")
+        self.access_token_minutes = int(os.getenv("ACCESS_TOKEN_MINUTES", "60"))
        
 
 
