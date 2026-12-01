@@ -21,3 +21,6 @@ sentence-transformers
 fastembed
 ragas
 datasets
+argon2-cffi
+pyjwt
+email-validator

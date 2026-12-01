@@ -3,100 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SehatGuide KP</title>
+<title>SehatGuide KP | Health licensing and policy reference</title>
+<meta name="theme-color" content="#0b3552">
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
 <style>
-:root{--paper:#f1f5f4;--panel:#fff;--ink:#12332f;--muted:#5d7773;--line:#d5e1de;--accent:#0b7a6b;--accent-ink:#fff;--user-bg:#dcefeb;--lic-bg:#fbf0d6;--lic-ink:#6b4a0a;--lic-line:#d9b45a;--pol-bg:#e3eaf8;--pol-ink:#233a73;--pol-line:#8aa2dc;--danger:#b42318;--ok:#1a9a52;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--paper:#0f1c1a;--panel:#152826;--ink:#e4efed;--muted:#8fa9a5;--line:#264541;--accent:#38c2ae;--accent-ink:#06231f;--user-bg:#1b3a36;--lic-bg:#3a2f14;--lic-ink:#f0d79a;--lic-line:#7a6226;--pol-bg:#1d2a4d;--pol-ink:#c3d1f5;--pol-line:#4a62a3;--danger:#f97066}}
-*{box-sizing:border-box}html,body{height:100%;margin:0}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);display:flex;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-kbd{font:inherit;font-size:11px;padding:1px 6px;border:1px solid currentColor;border-radius:4px;opacity:.7}
-.icon-btn{border:0;background:transparent;color:var(--muted);padding:4px 7px;border-radius:4px;font-size:13px}.icon-btn:hover{background:var(--line);color:var(--ink)}
-.link-btn{text-align:left;background:none;border:0;padding:2px 0;color:var(--accent);font-size:14px}.link-btn:hover{text-decoration:underline}
+:root{--bg:#f3f6f9;--surface:#fff;--ink:#14222f;--muted:#5b6b7b;--line:#d9e1e8;--primary:#0a5e96;--primary-ink:#fff;--soft:#e6f0f8;--bar:#0b3552;--lic-bg:#e4f4ec;--lic-ink:#0e5a3f;--lic-line:#9fd3bb;--pol-bg:#e4eefa;--pol-ink:#174a82;--pol-line:#9ebfe6;--danger:#b3261e;--sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1620;--surface:#121f2c;--ink:#e6edf4;--muted:#8fa3b6;--line:#243546;--primary:#4aa3d8;--primary-ink:#04202f;--soft:#16324a;--bar:#091b2b;--lic-bg:#12342a;--lic-ink:#9ad9bf;--lic-line:#2a6a52;--pol-bg:#15304f;--pol-ink:#a9c9ee;--pol-line:#2f5f94;--danger:#f28b82}}
+*{box-sizing:border-box;scrollbar-width:thin}html,body{height:100%;margin:0}
+body{font:15px/1.5 var(--sans);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+kbd{font:inherit;font-size:11px;padding:1px 6px;border:1px solid currentColor;border-radius:4px;opacity:.75}
+.icon-btn{border:0;background:transparent;color:var(--muted);padding:4px 8px;border-radius:5px;font-size:13px}.icon-btn:hover{background:var(--soft);color:var(--primary)}
+.link-btn{text-align:left;background:none;border:0;padding:2px 0;color:var(--primary);font-size:14px}.link-btn:hover{text-decoration:underline}
+.logo{width:34px;height:34px;flex-shrink:0;color:var(--primary);--mark-fg:#fff}
 
-#sidebar{width:300px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0)}
-.brand{display:flex;gap:12px;align-items:center;padding:18px 18px 10px}
-.logo{width:38px;height:38px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 22px var(--serif)}
-.brand h1{font:600 19px var(--serif);margin:0}.brand p{margin:1px 0 0;font-size:12.5px;color:var(--muted);line-height:1.3}
-.btn-primary{margin:8px 16px;padding:10px 14px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
-.btn-primary:hover{filter:brightness(1.08)}
-#search{margin:0 16px 8px;padding:8px 10px;font:inherit;font-size:14px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+.appbar{flex-shrink:0;background:var(--bar);color:#fff;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 20px 10px}
+.brand{display:flex;align-items:center;gap:11px}.brand h1{font-size:17px;font-weight:600;margin:0}.brand p{margin:0;font-size:12px;color:#b9cde0}
+.appbar .logo{color:#fff;--mark-fg:var(--bar)}.appbar .status{margin-left:auto;color:#cfe0ee}
+#menu-btn{display:none;color:#fff;font-size:20px}#menu-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.status{display:flex;align-items:center;gap:6px;font-size:12.5px}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.dot.on{background:#4cc38a}.dot.off{background:#f28b82}
+.shell{flex:1;display:flex;min-height:0}
+
+#sidebar{width:288px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column}
+.btn-primary{margin:14px 14px 10px;padding:10px 14px;background:var(--primary);color:var(--primary-ink);border:0;border-radius:6px;font-weight:600;display:flex;justify-content:space-between;align-items:center}.btn-primary:hover{filter:brightness(1.1)}
+#search{margin:0 14px 8px;padding:8px 10px;font:inherit;font-size:14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px}
 #threads{flex:1;overflow-y:auto;padding:0 8px}
 .thread{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:6px;border-left:3px solid transparent;cursor:pointer}
-.thread:hover,.thread.active{background:var(--paper)}.thread.active{border-left-color:var(--accent)}
+.thread:hover{background:var(--bg)}.thread.active{background:var(--soft);border-left-color:var(--primary)}
 .t-title{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t-time{font-size:11.5px;color:var(--muted)}.t-act{display:none}.thread:hover .t-act,.thread.active .t-act{display:flex}.thread:hover .t-time,.thread.active .t-time{display:none}
 .empty-list{padding:16px 12px;font-size:13px;color:var(--muted)}
-.side-foot{border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;gap:8px}
-.who{font-size:13px;color:var(--muted)}.who strong{color:var(--ink)}
+.side-foot{border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px}
+.who{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);margin-bottom:4px}.who div{display:flex;flex-direction:column;min-width:0}.who strong{color:var(--ink);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--primary);display:grid;place-items:center;font-weight:600;flex-shrink:0}
 
-#main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative;padding-top:env(safe-area-inset-top,0)}
-.topbar{display:flex;align-items:center;gap:10px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
-#menu-btn{display:none;font-size:20px}#chat-title{flex:1;font:600 18px var(--serif);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.status{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}.dot.on{background:var(--ok)}.dot.off{background:var(--danger)}
-#messages{flex:1;overflow-y:auto;padding:28px 24px 12px;scroll-behavior:smooth}
-.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+#main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 28px;border-bottom:1px solid var(--line);background:var(--surface)}
+#chat-title{flex:1;font-size:16px;font-weight:600;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#export{border:1px solid var(--line);color:var(--ink)}
+#messages{flex:1;overflow-y:auto;padding:26px 28px 12px;scroll-behavior:smooth}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
 
-.msg.user{align-self:flex-end;max-width:82%;background:var(--user-bg);padding:10px 14px;border-radius:10px 10px 2px 10px;line-height:1.5;white-space:pre-wrap}
-.msg.assistant{border-left:3px solid var(--accent);padding-left:16px}
-.body{font:17px/1.65 var(--serif)}.body p{margin:0 0 .7em}.body p:last-child{margin:0}.body ul{margin:0 0 .7em;padding-left:1.2em}.body li{margin-bottom:.3em}
+.msg.user::before,.msg.assistant::before{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px}
+.msg.user{margin-top:18px;white-space:pre-wrap;font-size:17px;font-weight:600;line-height:1.45}.msg.user::before{content:"Question";color:var(--muted)}
+.msg.user:first-child{margin-top:0}
+.msg.assistant{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 20px 12px;box-shadow:0 1px 2px rgba(11,53,82,.07)}.msg.assistant::before{content:"Answer";color:var(--primary)}
+.body{font-size:16px;line-height:1.65}.body p{margin:0 0 .7em}.body p:last-child{margin:0}.body ul{margin:0 0 .7em;padding-left:1.2em}.body li{margin-bottom:.3em}
 .fade{opacity:0;animation:fade .45s forwards}@keyframes fade{to{opacity:1}}
-.msg.error{border-left:3px solid var(--danger);padding-left:14px;font-size:14px;color:var(--danger)}.msg.error button{margin-top:8px;display:block;color:var(--accent)}
-.sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.cite{font:12.5px var(--sans);padding:4px 10px;border:1px solid;border-radius:2px 8px 8px 2px;background:var(--lic-bg);color:var(--lic-ink);border-color:var(--lic-line)}
+.msg.error{border:1px solid var(--danger);background:var(--surface);border-radius:8px;padding:12px 16px;font-size:14px;color:var(--danger)}.msg.error button{margin-top:8px;display:block;color:var(--primary)}
+.sources{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.sources::before{content:"Sources";font-size:12.5px;font-weight:600;color:var(--muted);margin-right:4px}
+.cite{font:12.5px var(--sans);padding:4px 10px;border:1px solid var(--lic-line);border-radius:5px;background:var(--lic-bg);color:var(--lic-ink)}
 .cite.pol{background:var(--pol-bg);color:var(--pol-ink);border-color:var(--pol-line)}
-button.cite:hover,.cite[aria-expanded=true]{filter:brightness(.95);box-shadow:inset 0 -2px 0 currentColor}
-.excerpt{margin-top:10px;padding:10px 12px;font:14px/1.55 var(--sans);background:var(--lic-bg);color:var(--lic-ink);border-radius:6px;white-space:pre-wrap}
-.excerpt.pol{background:var(--pol-bg);color:var(--pol-ink)}.ex-head{font-weight:600;margin-bottom:4px}
-.tools{margin-top:10px;display:flex;gap:4px}.tools .icon-btn{font-size:12.5px}
-
-.progress{display:flex;align-items:center;gap:6px;padding:4px 0 4px 19px;color:var(--muted);font-size:14px}
-.progress i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.35;animation:blink 1.2s infinite}.progress i:nth-child(2){animation-delay:.2s}.progress i:nth-child(3){animation-delay:.4s}.progress span{margin-left:6px}
+button.cite:hover,.cite[aria-expanded=true]{filter:brightness(.96);box-shadow:inset 0 -2px 0 currentColor}
+.excerpt{margin-top:10px;padding:10px 12px;font-size:14px;line-height:1.55;background:var(--lic-bg);color:var(--lic-ink);border-radius:6px;white-space:pre-wrap}.excerpt.pol{background:var(--pol-bg);color:var(--pol-ink)}.ex-head{font-weight:600;margin-bottom:4px}
+.tools{margin-top:8px;display:flex;gap:4px}
+.progress{display:flex;align-items:center;gap:6px;padding:10px 14px;color:var(--muted);font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.progress i{width:7px;height:7px;border-radius:50%;background:var(--primary);opacity:.35;animation:blink 1.2s infinite}.progress i:nth-child(2){animation-delay:.2s}.progress i:nth-child(3){animation-delay:.4s}.progress span{margin-left:6px}
 @keyframes blink{50%{opacity:1}}
 
-.welcome{max-width:640px;margin:7vh auto 0}.welcome h2{font:600 30px/1.25 var(--serif);margin:0 0 10px}.welcome p{color:var(--muted);line-height:1.6;margin:0 0 22px}
-.examples{display:flex;flex-direction:column;gap:10px}
-.example{text-align:left;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;line-height:1.45;display:flex;flex-direction:column;gap:3px}
-.example small{color:var(--muted);font-size:12.5px}.example:hover{border-color:var(--accent)}
+.welcome{max-width:720px;margin:3vh auto 0}.welcome h2{font-size:26px;line-height:1.3;font-weight:600;margin:0 0 8px}.welcome p{color:var(--muted);line-height:1.6;margin:0 0 20px}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}.cover div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;color:var(--muted)}.cover b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:2px}
+.try{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 8px}
+.examples{display:flex;flex-direction:column;gap:8px}
+.example{text-align:left;padding:11px 14px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:6px;display:flex;flex-direction:column;gap:2px}.example small{color:var(--muted);font-size:12.5px}.example:hover{background:var(--soft)}
 
-.composer{padding:10px 24px calc(18px + env(safe-area-inset-bottom,0))}.composer .wrap{gap:6px}
-.box{display:flex;align-items:flex-end;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 14px}.box:focus-within{border-color:var(--accent)}
+.composer{padding:10px 28px calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg)}.composer .wrap{gap:6px}
+.box{display:flex;align-items:flex-end;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 8px 8px 14px}.box:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--soft)}
 #input{flex:1;border:0;resize:none;background:transparent;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;max-height:160px;padding:6px 0;outline:none}
-#send{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;padding:9px 16px;font-weight:600}#send:disabled{opacity:.5;cursor:default}
+#send{background:var(--primary);color:var(--primary-ink);border:0;border-radius:6px;padding:9px 18px;font-weight:600}#send:disabled{opacity:.5;cursor:default}
 .note{font-size:12px;color:var(--muted);text-align:center}
-#jump{position:absolute;right:28px;bottom:120px;display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--panel);box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:6px;font-size:14px;display:none;z-index:30}
+#jump{position:absolute;right:28px;bottom:120px;display:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:6px;font-size:14px;display:none;z-index:30}
 
-.overlay{position:fixed;inset:0;background:rgba(8,24,22,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.overlay.show{display:flex}
-.dialog{background:var(--panel);width:100%;max-width:440px;border-radius:10px;padding:24px;max-height:80vh;overflow-y:auto}
-.dialog h2{font:600 22px var(--serif);margin:0 0 6px}.dialog p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
-.dialog input{width:100%;padding:10px 12px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;margin-bottom:12px}
+.overlay{position:fixed;inset:0;background:rgba(8,24,34,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.overlay.show{display:flex}
+#login{background:var(--bg)}
+.dialog{background:var(--surface);border:1px solid var(--line);width:100%;max-width:420px;border-radius:10px;padding:26px;max-height:88vh;overflow-y:auto;box-shadow:0 8px 30px rgba(11,53,82,.18)}
+.dialog h2{font-size:20px;font-weight:600;margin:0 0 6px}.dialog p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 16px}
+.dialog input{width:100%;padding:10px 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;margin-bottom:12px}
 .dialog .btn-primary{margin:0;width:100%;justify-content:center}.actions{display:flex;gap:10px;justify-content:flex-end}
-.actions button{padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:transparent}.actions .ok{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}.actions .ok.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.actions button{padding:9px 16px;border-radius:6px;border:1px solid var(--line);background:transparent}.actions .ok{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);font-weight:600}.actions .ok.danger{background:var(--danger);border-color:var(--danger);color:#fff}
 .mem{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.mem span{flex:1}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}.auth-brand .logo{width:42px;height:42px}.auth-brand b{display:block;font-size:17px}.auth-brand span{font-size:12.5px;color:var(--muted)}
+.auth-note{font-size:12.5px;color:var(--muted);margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px}
 
-@media(max-width:800px){#sidebar{position:fixed;inset:0 auto 0 0;z-index:10;transform:translateX(-100%);transition:transform .2s}#sidebar.open{transform:none;box-shadow:0 0 0 100vmax rgba(8,24,22,.45)}#menu-btn{display:block}.topbar,#messages,.composer{padding-left:16px;padding-right:16px}.welcome h2{font-size:25px}.status span:last-child{display:none}}
+@media(max-width:800px){#sidebar{position:fixed;inset:0 auto 0 0;z-index:10;transform:translateX(-100%);transition:transform .2s}#sidebar.open{transform:none;box-shadow:0 0 0 100vmax rgba(8,24,34,.45)}#menu-btn{display:block}.topbar,#messages,.composer{padding-left:16px;padding-right:16px}.cover{grid-template-columns:1fr}.brand p{display:none}.appbar{padding-left:12px;padding-right:12px}.welcome h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.fade{animation:none;opacity:1}.progress i{animation:none;opacity:.7}#sidebar{transition:none}#messages{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="currentColor"/><rect x="13" y="7" width="6" height="18" rx="1.5" fill="var(--mark-fg,#fff)"/><rect x="7" y="13" width="18" height="6" rx="1.5" fill="var(--mark-fg,#fff)"/></symbol></svg>
+<header class="appbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open chat list">&#9776;</button>
+  <div class="brand"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><div><h1>SehatGuide KP</h1><p>Health licensing and policy reference</p></div></div>
+  <div class="status" title="Server status"><span class="dot" id="dot"></span><span id="dot-label">Checking</span></div>
+</header>
+<div class="shell">
 <aside id="sidebar" aria-label="Chats">
-  <div class="brand"><span class="logo">S</span><div><h1>SehatGuide KP</h1><p>Licensing and policy answers with sources</p></div></div>
   <button class="btn-primary" id="new-chat"><span>New chat</span><kbd>Ctrl K</kbd></button>
   <input type="search" id="search" placeholder="Search chats" aria-label="Search chats">
   <div id="threads"></div>
   <div class="side-foot">
-    <div class="who">Signed in as <strong id="who"></strong></div>
+    <div class="who"><span class="avatar" id="avatar"></span><div><span>Signed in as</span><strong id="who"></strong></div></div>
     <button class="link-btn" id="open-memories">What the assistant remembers</button>
-    <button class="link-btn" id="switch-user">Switch user</button>
+    <button class="link-btn" id="switch-user">Sign out</button>
   </div>
 </aside>
 
 <main id="main">
   <div class="topbar">
-    <button class="icon-btn" id="menu-btn" aria-label="Open chat list">&#9776;</button>
     <h2 id="chat-title">New chat</h2>
-    <div class="status" title="Server status"><span class="dot" id="dot"></span><span id="dot-label">Checking</span></div>
     <button class="icon-btn" id="export" title="Download this chat as Markdown">Export</button>
   </div>
   <div id="messages"><div class="wrap" id="stream"></div></div>
@@ -106,14 +122,24 @@ button.cite:hover,.cite[aria-expanded=true]{filter:brightness(.95);box-shadow:in
       <textarea id="input" rows="1" maxlength="2000" placeholder="Ask about licensing rules or KP health policy" aria-label="Your question"></textarea>
       <button id="send">Send</button>
     </div>
-    <div class="note">Press / to focus. Answers come from the loaded documents and are informational, not legal advice.</div>
+    <div class="note">Answers come only from the loaded documents. This is an information service, not legal or medical advice.</div>
   </div></div>
 </main>
+</div>
 
 <div class="overlay" id="login"><div class="dialog">
-  <h2>Sign in</h2><p>Enter a user ID. Each ID has its own chats and memories. This demo has no password.</p>
-  <input type="text" id="user-input" placeholder="For example: ali" autocomplete="off" maxlength="40">
-  <button class="btn-primary" id="login-btn">Continue</button>
+  <div class="auth-brand"><svg class="logo" aria-hidden="true"><use href="#mark"/></svg><div><b>SehatGuide KP</b><span>Health licensing and policy reference</span></div></div>
+  <h2 id="auth-title">Sign in</h2>
+  <p id="auth-text"></p>
+  <form id="auth-form" novalidate>
+    <input type="text" id="auth-name" placeholder="Full name" autocomplete="name" maxlength="80" hidden>
+    <input type="email" id="auth-email" placeholder="Email" autocomplete="email" maxlength="254" required>
+    <input type="password" id="auth-password" placeholder="Password" autocomplete="current-password" maxlength="128" required>
+    <div id="auth-error" role="alert" style="color:var(--danger);font-size:14px;margin-bottom:10px" hidden></div>
+    <button class="btn-primary" id="auth-submit" type="submit">Sign in</button>
+  </form>
+  <p style="margin:14px 0 0"><button class="link-btn" id="auth-toggle" type="button">Create an account</button></p>
+  <p class="auth-note">An information service based on official documents. It does not provide legal or medical advice.</p>
 </div></div>
 
 <div class="overlay" id="memories-overlay"><div class="dialog">
@@ -143,17 +169,18 @@ const EXAMPLES = [
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 const stream = $("stream");
-let userId = null, threadId = null, busy = false, threads = [], log = [], lastQuestion = "";
+let token = null, signup = false, threadId = null, busy = false, threads = [], log = [], lastQuestion = "";
 
 function saved(key, value) {
   try {
-    if (value === undefined) return localStorage.getItem(key);
-    if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value);
+    if (value === undefined) return sessionStorage.getItem(key);
+    if (value === null) sessionStorage.removeItem(key); else sessionStorage.setItem(key, value);
   } catch (e) { /* storage unavailable: the user just will not be remembered */ }
   return null;
 }
 async function api(path, options = {}) {
-  const res = await fetch(API + path, { ...options, headers: { "Content-Type": "application/json", "X-User-Id": userId } });
+  const res = await fetch(API + path, { ...options, headers: { "Content-Type": "application/json", Authorization: "Bearer " + token } });
+  if (res.status === 401 && token) { signOut(); throw new Error("Your session expired. Please sign in again"); }
   if (!res.ok) {
     let message = "Request failed (" + res.status + ")";
     try { const d = await res.json(); if (typeof d.detail === "string") message = d.detail; } catch (e) {}
@@ -275,7 +302,7 @@ function addProgress() {
 function showWelcome() {
   clearStream();
   const box = document.createElement("div"); box.className = "welcome";
-  box.innerHTML = "<h2>Ask about healthcare licensing and KP health policy</h2><p>Every answer is built from the loaded documents and shows the file and page it came from. Select a source to read the passage. If the documents do not cover your question, the assistant says so.</p>";
+  box.innerHTML = "<h2>Health licensing and policy reference</h2><p>Ask a question and get an answer drawn only from the loaded documents, with the file and page cited. Select a source to read the passage. If the documents do not cover your question, you will be told.</p>" + '<div class="cover"><div><b>Licensing regulations</b>Registration and licensing of health care establishments</div><div><b>KP health policy</b>Provincial priorities and plans for health services</div></div><h3 class="try">Questions to start with</h3>';
   const list = document.createElement("div"); list.className = "examples";
   EXAMPLES.forEach(([q, tag]) => {
     const b = document.createElement("button"); b.className = "example";
@@ -387,9 +414,38 @@ async function openMemories() {
 }
 
 /* ---------- session and status ---------- */
-function startSession(id) {
-  userId = id; saved("sehat_user", id); $("who").textContent = id; $("login").classList.remove("show");
+function startSession(name) {
+  $("who").textContent = name; $("avatar").textContent = name.trim().charAt(0).toUpperCase(); $("login").classList.remove("show");
   threadId = null; showWelcome(); loadThreads().catch((e) => addError(e.message));
+}
+function signOut() {
+  token = null; saved("sehat_token", null); threadId = null; threads = [];
+  clearStream(); renderThreads(); $("chat-title").textContent = "New chat";
+  setMode(false); $("login").classList.add("show"); $("auth-email").focus();
+}
+function setMode(isSignup) {
+  signup = isSignup;
+  $("auth-title").textContent = isSignup ? "Create your account" : "Sign in";
+  $("auth-text").textContent = isSignup ? "Use at least 8 characters with a letter and a number." : "Sign in to see your chats and memories.";
+  $("auth-name").hidden = !isSignup;
+  $("auth-password").autocomplete = isSignup ? "new-password" : "current-password";
+  $("auth-submit").textContent = isSignup ? "Create account" : "Sign in";
+  $("auth-toggle").textContent = isSignup ? "I already have an account" : "Create an account";
+  $("auth-error").hidden = true;
+}
+async function submitAuth(e) {
+  e.preventDefault();
+  const body = { email: $("auth-email").value.trim(), password: $("auth-password").value };
+  if (signup) body.name = $("auth-name").value.trim();
+  const err = $("auth-error"); err.hidden = true; $("auth-submit").disabled = true;
+  try {
+    const res = await fetch(API + (signup ? "/auth/signup" : "/auth/login"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Please check the details you entered");
+    token = data.access_token; saved("sehat_token", token); $("auth-password").value = "";
+    startSession(data.user.name);
+  } catch (ex) { err.textContent = ex.message; err.hidden = false; }
+  finally { $("auth-submit").disabled = false; }
 }
 async function ping() {
   let ok = false;
@@ -397,14 +453,15 @@ async function ping() {
   $("dot").className = "dot " + (ok ? "on" : "off"); $("dot-label").textContent = ok ? "Online" : "Offline";
 }
 
-$("login-btn").onclick = () => { const id = $("user-input").value.trim(); if (id) startSession(id); };
-$("user-input").addEventListener("keydown", (e) => { if (e.key === "Enter") $("login-btn").click(); });
-$("switch-user").onclick = () => { saved("sehat_user", null); $("user-input").value = ""; $("login").classList.add("show"); $("user-input").focus(); };
+$("auth-form").addEventListener("submit", submitAuth);
+$("auth-toggle").onclick = () => setMode(!signup);
+$("switch-user").onclick = signOut;
 $("new-chat").onclick = newChat; $("send").onclick = send; $("export").onclick = exportChat;
 $("search").addEventListener("input", renderThreads);
 $("input").addEventListener("input", autosize);
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } });
 $("menu-btn").onclick = () => $("sidebar").classList.toggle("open");
+$("main").addEventListener("click", () => $("sidebar").classList.remove("open"));
 $("open-memories").onclick = openMemories;
 $("close-memories").onclick = () => $("memories-overlay").classList.remove("show");
 $("clear-memories").onclick = async () => {
@@ -420,8 +477,10 @@ document.addEventListener("keydown", (e) => {
 });
 
 ping(); setInterval(ping, 30000);
-const remembered = saved("sehat_user");
-if (remembered) startSession(remembered); else { $("login").classList.add("show"); $("user-input").focus(); }
+setMode(false);
+token = saved("sehat_token");
+if (token) api("/auth/me").then((me) => startSession(me.name)).catch(() => signOut());
+else { $("login").classList.add("show"); $("auth-email").focus(); }
 </script>
 </body>
 </html>
