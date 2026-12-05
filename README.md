@@ -4,7 +4,7 @@ A multi-user RAG assistant that answers questions about healthcare licensing reg
 
 > Informational use only. This is not legal or medical advice.
 
-<!-- Add a screenshot of the interface here: ![SehatGuide KP](docs/screenshot.png) -->
+ ![SehatGuide KP](docs/screenshot.png)
 
 ## Features
 
